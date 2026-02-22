@@ -3,1195 +3,875 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Авторский массаж | Запись на массаж и косметологию</title>
+    <title>Массажист — Запись на массаж</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #fff1f2 0%, #ffffff 50%, #fdf2f8 100%);
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
             min-height: 100vh;
-            color: #1f2937;
+            overflow-x: hidden;
+        }
+        .playfair { font-family: 'Playfair Display', serif; }
+
+        /* Ambient background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .ambient-bg .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+        }
+        .ambient-bg .orb-1 {
+            width: 600px; height: 600px;
+            background: #7c3aed;
+            top: -200px; left: -100px;
+            animation: orb-drift 20s ease-in-out infinite;
+        }
+        .ambient-bg .orb-2 {
+            width: 500px; height: 500px;
+            background: #ec4899;
+            bottom: -100px; right: -100px;
+            animation: orb-drift 25s ease-in-out infinite reverse;
+        }
+        .ambient-bg .orb-3 {
+            width: 400px; height: 400px;
+            background: #06b6d4;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: orb-drift 18s ease-in-out infinite 5s;
+        }
+        @keyframes orb-drift {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(40px, -30px); }
+            50% { transform: translate(-20px, 40px); }
+            75% { transform: translate(30px, 20px); }
         }
 
-        /* Header */
-        .header {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            padding: 1rem;
+        /* Noise texture overlay */
+        .noise {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        .header-content {
+        /* Content wrapper */
+        .content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             max-width: 1200px;
             margin: 0 auto;
+        }
+        .nav-logo {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 14px;
         }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo-icon {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, #fb7185, #ec4899);
-            border-radius: 50%;
+        .nav-logo-icon {
+            width: 44px; height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 22px;
         }
-
-        .logo-text h1 {
-            font-size: 1.25rem;
-            color: #1f2937;
+        .nav-logo-text {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: #fff;
         }
-
-        .logo-text p {
-            font-size: 0.875rem;
-            color: #6b7280;
-        }
-
-        .header-buttons {
+        .nav-links {
             display: flex;
-            gap: 0.75rem;
+            gap: 12px;
         }
-
-        .icon-btn {
-            width: 44px;
-            height: 44px;
+        .nav-btn {
+            padding: 10px 20px;
             border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.2s;
-            border: none;
+            gap: 8px;
         }
-
-        .icon-btn:hover {
-            transform: scale(1.05);
+        .nav-btn:hover { transform: translateY(-2px); }
+        .nav-btn-ig {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
         }
-
-        .icon-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: white;
-        }
-
-        .instagram-btn {
-            background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
-        }
-
-        .whatsapp-btn {
-            background: #22c55e;
+        .nav-btn-wa {
+            background: linear-gradient(135deg, #25d366, #128c7e);
         }
 
         /* Hero */
         .hero {
-            padding: 4rem 1rem;
             text-align: center;
+            padding: 80px 32px 60px;
+            max-width: 800px;
+            margin: 0 auto;
         }
-
-        .hero h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #1f2937;
+        .hero h1 {
+            font-size: clamp(36px, 7vw, 72px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #fff;
         }
-
+        .hero h1 span {
+            background: linear-gradient(135deg, #a78bfa, #f472b6, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
         .hero p {
-            font-size: 1.25rem;
-            color: #6b7280;
-            margin-bottom: 2rem;
+            font-size: 18px;
+            color: #9ca3af;
+            line-height: 1.7;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            font-weight: 300;
         }
-
-        .primary-btn {
-            background: linear-gradient(135deg, #f43f5e, #ec4899);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-size: 1.125rem;
-            font-weight: 600;
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 36px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
             border: none;
             cursor: pointer;
-            transition: transform 0.2s;
-            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.3);
+            transition: all 0.3s ease;
         }
-
-        .primary-btn:hover {
-            transform: scale(1.05);
-        }
-
-        /* Tabs */
-        .tabs {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            padding: 0 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .tab-btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: none;
-            font-size: 1rem;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, #f43f5e, #ec4899);
-            color: white;
-            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
-        }
-
-        .tab-btn:not(.active) {
-            background: white;
-            color: #6b7280;
-        }
-
-        .tab-btn:not(.active):hover {
-            background: #f9fafb;
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 48px rgba(37, 211, 102, 0.3);
         }
 
         /* Sections */
-        .section {
-            padding: 3rem 1rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
         .section-title {
-            font-size: 1.875rem;
             text-align: center;
-            margin-bottom: 3rem;
-            color: #1f2937;
+            margin-bottom: 60px;
         }
-
-        .section-subtitle {
-            text-align: center;
-            color: #6b7280;
-            margin-top: -2rem;
-            margin-bottom: 3rem;
+        .section-title h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #7c3aed;
+            margin-bottom: 16px;
+            font-weight: 600;
         }
-
-        /* Cards Grid */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        /* Service Card */
-        .service-card {
-            background: white;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border: 1px solid #fce7f3;
-            transition: box-shadow 0.3s;
-        }
-
-        .service-card:hover {
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .service-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .service-name {
-            font-size: 1.25rem;
+        .section-title h3 {
+            font-size: clamp(28px, 4vw, 42px);
+            color: #fff;
             font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #1f2937;
         }
 
-        .service-price-row {
+        /* Price cards grid */
+        .prices-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+        .prices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        @media (max-width: 768px) {
+            .prices-grid { grid-template-columns: 1fr; gap: 40px; }
+            .nav-bar { padding: 16px 20px; }
+            .nav-links { gap: 8px; }
+            .nav-btn { padding: 8px 14px; font-size: 13px; }
+            .hero { padding: 50px 24px 40px; }
+        }
+
+        /* Price card */
+        .price-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .price-card:hover {
+            border-color: rgba(255,255,255,0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            padding: 32px 32px 28px;
+            text-align: center;
+            position: relative;
+        }
+        .card-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .card-header-line {
+            width: 60px;
+            height: 3px;
+            border-radius: 2px;
+            margin: 16px auto 0;
+        }
+        .male-line { background: linear-gradient(90deg, #667eea, #764ba2); }
+        .female-line { background: linear-gradient(90deg, #f093fb, #f5576c); }
+
+        .card-body {
+            padding: 8px 24px 32px;
+        }
+
+        .category-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 20px 8px 14px;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.75rem;
+            gap: 8px;
         }
+        .cat-purple { color: #a78bfa; }
+        .cat-yellow { color: #fbbf24; }
+        .cat-pink { color: #f472b6; }
+        .cat-green { color: #34d399; }
 
-        .service-price {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #f43f5e;
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 18px 12px;
+            border-radius: 14px;
+            transition: all 0.25s ease;
+            gap: 16px;
         }
-
-        .service-duration {
-            color: #9ca3af;
+        .service-item:hover {
+            background: rgba(255,255,255,0.04);
         }
-
-        .service-description {
-            color: #6b7280;
-            font-size: 0.875rem;
-            margin-bottom: 1rem;
+        .service-item + .service-item {
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        .service-name {
+            font-weight: 500;
+            font-size: 15px;
+            color: #e5e7eb;
+        }
+        .service-desc {
+            font-size: 12px;
+            color: #7c7c8a;
+            margin-top: 4px;
+            font-weight: 300;
             line-height: 1.5;
         }
-
-        .book-btn {
-            width: 100%;
-            padding: 0.75rem;
-            border-radius: 12px;
-            font-weight: 500;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .book-btn-pink {
-            background: linear-gradient(135deg, #fb7185, #f472b6);
-            color: white;
-        }
-
-        .book-btn-pink:hover {
-            background: linear-gradient(135deg, #f43f5e, #ec4899);
-        }
-
-        .book-btn-purple {
-            background: linear-gradient(135deg, #f472b6, #a78bfa);
-            color: white;
-        }
-
-        .book-btn-purple:hover {
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-        }
-
-        /* Combo Cards */
-        .combo-section {
-            background: linear-gradient(135deg, rgba(254, 205, 211, 0.3), rgba(251, 207, 232, 0.3));
-            padding: 3rem 1rem;
-        }
-
-        .combo-section.purple {
-            background: linear-gradient(135deg, rgba(251, 207, 232, 0.3), rgba(221, 214, 254, 0.3));
-        }
-
-        .combo-card {
-            background: white;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border: 2px solid #fecdd3;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .combo-card.purple {
-            border-color: #f5d0fe;
-        }
-
-        .combo-badge {
-            position: absolute;
-            top: 0;
-            right: 0;
-            background: linear-gradient(135deg, #f43f5e, #ec4899);
-            color: white;
-            padding: 0.25rem 1rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            border-bottom-left-radius: 12px;
-        }
-
-        .combo-badge.purple {
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-        }
-
-        .combo-prices {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .old-price {
-            color: #9ca3af;
-            text-decoration: line-through;
-        }
-
-        .combo-items {
-            list-style: none;
-            margin-bottom: 1rem;
-        }
-
-        .combo-items li {
-            font-size: 0.875rem;
+        .service-time {
+            font-size: 12px;
             color: #6b7280;
-            padding: 0.25rem 0;
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
+            margin-top: 4px;
+            font-weight: 400;
         }
-
-        .combo-items li::before {
-            content: "•";
-            color: #fb7185;
-        }
-
-        .combo-effect {
-            font-size: 0.875rem;
-            color: #9ca3af;
-            font-style: italic;
-            margin-bottom: 1rem;
-        }
-
-        .combo-book-btn {
-            width: 100%;
-            padding: 1rem;
-            border-radius: 12px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            background: linear-gradient(135deg, #f43f5e, #ec4899);
-            color: white;
-            transition: all 0.3s;
-        }
-
-        .combo-book-btn:hover {
-            background: linear-gradient(135deg, #e11d48, #db2777);
-        }
-
-        .combo-book-btn.purple {
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-        }
-
-        .combo-book-btn.purple:hover {
-            background: linear-gradient(135deg, #db2777, #7c3aed);
-        }
-
-        /* 12-Step Cleaning */
-        .cleaning-12 {
-            max-width: 800px;
-            margin: 3rem auto;
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
-            border-radius: 1.5rem;
-            padding: 2rem;
-            color: white;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
-        }
-
-        .cleaning-12-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .cleaning-12-header h3 {
-            font-size: 1.875rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .cleaning-12-header p {
-            opacity: 0.9;
-            margin-bottom: 1rem;
-        }
-
-        .cleaning-12-price {
-            font-size: 2.5rem;
+        .service-price {
             font-weight: 700;
-        }
-
-        .cleaning-12-steps {
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cleaning-12-steps h4 {
-            margin-bottom: 1rem;
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 0.75rem;
-        }
-
-        .step-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .step-number {
-            width: 32px;
-            height: 32px;
-            background: rgba(255,255,255,0.3);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.875rem;
+            font-size: 16px;
+            color: #34d399;
+            white-space: nowrap;
+            padding-top: 2px;
             flex-shrink: 0;
         }
 
-        .step-text {
-            font-size: 0.875rem;
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            margin: 8px 12px;
         }
 
-        .cleaning-12-btn {
-            width: 100%;
-            padding: 1rem;
-            background: white;
-            color: #ec4899;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1.125rem;
+        .card-btn {
+            display: block;
+            width: calc(100% - 16px);
+            margin: 24px auto 0;
+            padding: 16px;
+            border-radius: 16px;
             border: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
         }
-
-        .cleaning-12-btn:hover {
-            background: #fdf2f8;
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
         }
+        .btn-male { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .btn-female { background: linear-gradient(135deg, #f093fb, #f5576c); }
 
-        /* Contact Section */
-        .contact-section {
-            background: linear-gradient(135deg, #1f2937, #111827);
-            padding: 4rem 1rem;
-            color: white;
+        /* CTA Section */
+        .cta-section {
+            max-width: 700px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+        .cta-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 28px;
+            padding: 56px 40px;
             text-align: center;
         }
-
-        .contact-section h3 {
-            font-size: 1.875rem;
-            margin-bottom: 1.5rem;
+        .cta-card h2 {
+            font-size: clamp(24px, 4vw, 34px);
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
         }
-
-        .contact-section p {
-            color: #d1d5db;
-            margin-bottom: 2rem;
+        .cta-card p {
+            color: #9ca3af;
+            font-size: 16px;
+            margin-bottom: 36px;
+            font-weight: 300;
         }
-
-        .contact-buttons {
+        .cta-buttons {
             display: flex;
-            flex-wrap: wrap;
+            gap: 16px;
             justify-content: center;
-            gap: 1rem;
+            flex-wrap: wrap;
         }
-
-        .contact-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 1rem 2rem;
-            border-radius: 1rem;
-            font-weight: 600;
+        .cta-btn {
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
             text-decoration: none;
-            color: white;
-            transition: all 0.3s;
+            color: #fff;
             border: none;
             cursor: pointer;
-            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
-
-        .contact-btn:hover {
-            transform: scale(1.05);
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.3);
         }
-
-        .contact-btn.whatsapp {
-            background: #22c55e;
-        }
-
-        .contact-btn.instagram {
-            background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
-        }
-
-        .contact-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: white;
-        }
+        .cta-btn-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .cta-btn-wa { background: linear-gradient(135deg, #25d366, #128c7e); }
 
         /* Footer */
         .footer {
-            background: #111827;
-            color: #9ca3af;
-            padding: 1.5rem;
             text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            max-width: 1100px;
+            margin: 0 auto;
         }
-
         .footer p {
-            margin-bottom: 0.5rem;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 400;
         }
-
-        /* Floating WhatsApp */
-        .floating-whatsapp {
-            position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            width: 64px;
-            height: 64px;
-            background: #22c55e;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
-            cursor: pointer;
-            transition: transform 0.3s;
-            z-index: 50;
-            border: none;
-        }
-
-        .floating-whatsapp:hover {
-            transform: scale(1.1);
-        }
-
-        .floating-whatsapp svg {
-            width: 32px;
-            height: 32px;
-            fill: white;
-        }
+        .footer p + p { margin-top: 8px; }
 
         /* Modal */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
+            z-index: 100;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(12px);
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 100;
-            padding: 1rem;
+            padding: 24px;
             opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
         }
-
         .modal-overlay.active {
             opacity: 1;
-            visibility: visible;
+            pointer-events: all;
         }
-
-        .modal {
-            background: white;
-            border-radius: 1.5rem;
-            padding: 2rem;
-            max-width: 400px;
+        .modal-box {
+            background: #141420;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px;
+            padding: 48px 36px 40px;
+            max-width: 420px;
             width: 100%;
-            text-align: center;
-            transform: scale(0.9);
-            transition: transform 0.3s;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
-
-        .modal-overlay.active .modal {
-            transform: scale(1);
+        .modal-overlay.active .modal-box {
+            transform: scale(1) translateY(0);
         }
-
         .modal-icon {
-            width: 80px;
-            height: 80px;
-            background: #22c55e;
-            border-radius: 50%;
+            width: 72px; height: 72px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 1.5rem;
+            font-size: 34px;
+            margin: 0 auto 24px;
         }
-
-        .modal-icon svg {
-            width: 40px;
-            height: 40px;
-            fill: white;
-        }
-
-        .modal h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: #1f2937;
-        }
-
-        .modal-service {
-            color: #6b7280;
-            margin-bottom: 1rem;
-        }
-
-        .modal-service span {
-            color: #f43f5e;
-            font-weight: 600;
-        }
-
-        .phone-box {
-            background: #f3f4f6;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .phone-box p {
-            font-size: 0.875rem;
-            color: #6b7280;
-            margin-bottom: 0.5rem;
-        }
-
-        .phone-number {
-            font-size: 1.875rem;
+        .modal-title {
+            font-size: 24px;
             font-weight: 700;
-            color: #1f2937;
-            letter-spacing: 0.05em;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 8px;
         }
-
-        .modal-hint {
+        .modal-subtitle {
+            font-size: 14px;
             color: #6b7280;
-            margin-bottom: 1.5rem;
+            text-align: center;
+            margin-bottom: 28px;
+            font-weight: 300;
         }
-
-        .modal-buttons {
+        .phone-box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .phone-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .phone-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #34d399;
+            letter-spacing: 2px;
+        }
+        .modal-actions {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 12px;
         }
-
-        .copy-btn {
-            width: 100%;
-            padding: 0.875rem;
-            background: linear-gradient(135deg, #f43f5e, #ec4899);
-            color: white;
-            border-radius: 12px;
+        .modal-action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
             font-weight: 600;
+            color: #fff;
             border: none;
             cursor: pointer;
-            transition: all 0.3s;
+            text-decoration: none;
+            transition: all 0.25s ease;
         }
-
-        .copy-btn:hover {
-            background: linear-gradient(135deg, #e11d48, #db2777);
+        .modal-action-btn:hover {
+            transform: translateY(-2px);
         }
-
-        .close-btn {
-            width: 100%;
-            padding: 0.875rem;
-            background: #e5e7eb;
-            color: #374151;
-            border-radius: 12px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s;
+        .modal-action-primary {
+            background: linear-gradient(135deg, #25d366, #128c7e);
         }
-
-        .close-btn:hover {
-            background: #d1d5db;
+        .modal-action-primary:hover {
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.3);
         }
-
-        /* Tab content */
-        .tab-content {
-            display: none;
+        .modal-action-secondary {
+            background: rgba(255,255,255,0.06);
         }
-
-        .tab-content.active {
+        .modal-action-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .modal-close {
             display: block;
+            margin: 20px auto 0;
+            background: none;
+            border: none;
+            color: #4b5563;
+            font-size: 13px;
+            cursor: pointer;
+            transition: color 0.2s;
+            font-family: inherit;
+        }
+        .modal-close:hover { color: #fff; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 200;
+            background: #059669;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 12px 40px rgba(5, 150, 105, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s ease;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
-        /* Responsive */
-        @media (max-width: 640px) {
-            .hero h2 {
-                font-size: 1.75rem;
-            }
-
-            .header-content {
-                flex-wrap: wrap;
-                gap: 1rem;
-            }
-
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-buttons {
-                flex-direction: column;
-            }
-
-            .contact-btn {
-                justify-content: center;
-            }
+        /* Fade-in animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
 
-<!-- Header -->
-<header class="header">
-    <div class="header-content">
-        <div class="logo">
-            <div class="logo-icon">✨</div>
-            <div class="logo-text">
-                <h1>Авторский массаж</h1>
-                <p>с терапевтическим эффектом</p>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="noise"></div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div class="nav-logo">
+                <div class="nav-logo-icon">💆</div>
+                <span class="nav-logo-text">МАССАЖ</span>
             </div>
-        </div>
-        <div class="header-buttons">
-            <a href="https://www.instagram.com/p/C6zFLqhiCyT/?igsh=OG12M2V4bnBlamk=" target="_blank" class="icon-btn instagram-btn">
-                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <button class="icon-btn whatsapp-btn" onclick="openModal('')">
-                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <div class="nav-links">
+                <a href="https://www.instagram.com/p/C6zFLqhiCyT/?igsh=OG12M2V4bnBlamk=" target="_blank" class="nav-btn nav-btn-ig">
+                    📸 <span class="btn-label">Instagram</span>
+                </a>
+                <button onclick="openWhatsApp()" class="nav-btn nav-btn-wa">
+                    💬 <span class="btn-label">WhatsApp</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero reveal">
+            <h1>
+                Профессиональный<br>
+                <span>Массаж</span>
+            </h1>
+            <p>Позаботьтесь о своём теле. Запишитесь на массаж и почувствуйте лёгкость и восстановление</p>
+            <button onclick="openWhatsApp()" class="hero-cta">
+                📲 Записаться на массаж
             </button>
+        </section>
+
+        <!-- Prices -->
+        <section class="prices-section">
+            <div class="section-title reveal">
+                <h2>Услуги и цены</h2>
+                <h3>Выберите подходящую программу</h3>
+            </div>
+
+            <div class="prices-grid">
+
+                <!-- Male -->
+                <div class="reveal">
+                    <div class="price-card">
+                        <div class="card-header">
+                            <h2>🚙 МУЖСКОЙ ПРАЙС 🚙</h2>
+                            <div class="card-header-line male-line"></div>
+                        </div>
+                        <div class="card-body">
+                            <div class="category-label cat-purple">🔝 Массаж и восстановление</div>
+
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Здоровый таз</div>
+                                    <div class="service-desc">Проработка мышц тазового дна, улучшение кровообращения и снятие зажимов в области таза</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">10 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Висцеральный массаж</div>
+                                    <div class="service-desc">Массаж внутренних органов через переднюю стенку живота, нормализация пищеварения и работы органов</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">10 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Скульптурный массаж лица</div>
+                                    <div class="service-desc">Глубокая проработка лицевых мышц, подтяжка овала лица, устранение отёчности и улучшение тонуса кожи</div>
+                                    <div class="service-time">⏱ 60 мин</div>
+                                </div>
+                                <div class="service-price">10 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Здоровая спина</div>
+                                    <div class="service-desc">Снятие мышечных зажимов и болей в спине, коррекция осанки, проработка глубоких мышц позвоночника</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">10 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Лёгкие ножки</div>
+                                    <div class="service-desc">Устранение усталости и отёчности ног, улучшение кровообращения и лимфотока в нижних конечностях</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">10 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Общий массаж</div>
+                                    <div class="service-desc">Комплексная проработка всего тела — спина, ноги, руки, шейно-воротниковая зона. Полное расслабление</div>
+                                    <div class="service-time">⏱ 60 мин</div>
+                                </div>
+                                <div class="service-price">10 000 тг</div>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <div class="category-label cat-yellow">🔋 Максимальное восстановление</div>
+
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Релакс массаж</div>
+                                    <div class="service-desc">Глубокое расслабление всего тела с использованием плавных техник. Снятие стресса, восстановление энергии и душевного равновесия</div>
+                                    <div class="service-time">⏱ 120 мин</div>
+                                </div>
+                                <div class="service-price">20 000 тг</div>
+                            </div>
+
+                            <button onclick="openWhatsApp()" class="card-btn btn-male">
+                                Записаться 🚀
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Female -->
+                <div class="reveal" style="transition-delay: 0.15s;">
+                    <div class="price-card">
+                        <div class="card-header">
+                            <h2>🌸 ЖЕНСКИЙ ПРАЙС 🌸</h2>
+                            <div class="card-header-line female-line"></div>
+                        </div>
+                        <div class="card-body">
+                            <div class="category-label cat-pink">✨ Массаж и оздоровление</div>
+
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Здоровый таз</div>
+                                    <div class="service-desc">Проработка мышц тазового дна, улучшение кровообращения и снятие зажимов в области таза</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">8 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Висцеральный массаж</div>
+                                    <div class="service-desc">Массаж внутренних органов через переднюю стенку живота, нормализация пищеварения и работы органов</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">8 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Скульптурный массаж лица</div>
+                                    <div class="service-desc">Глубокая проработка лицевых мышц, подтяжка овала лица, устранение отёчности и улучшение тонуса кожи</div>
+                                    <div class="service-time">⏱ 60 мин</div>
+                                </div>
+                                <div class="service-price">8 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Здоровая спина</div>
+                                    <div class="service-desc">Снятие мышечных зажимов и болей в спине, коррекция осанки, проработка глубоких мышц позвоночника</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">8 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Лёгкие ножки</div>
+                                    <div class="service-desc">Устранение усталости и отёчности ног, улучшение кровообращения и лимфотока в нижних конечностях</div>
+                                    <div class="service-time">⏱ 45 мин</div>
+                                </div>
+                                <div class="service-price">8 000 тг</div>
+                            </div>
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Общий массаж</div>
+                                    <div class="service-desc">Комплексная проработка всего тела — спина, ноги, руки, шейно-воротниковая зона. Полное расслабление</div>
+                                    <div class="service-time">⏱ 60 мин</div>
+                                </div>
+                                <div class="service-price">8 000 тг</div>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <div class="category-label cat-green">🌿 Особый уход</div>
+
+                            <div class="service-item">
+                                <div>
+                                    <div class="service-name">Релакс массаж</div>
+                                    <div class="service-desc">Глубокое расслабление всего тела с использованием плавных техник. Снятие стресса, восстановление энергии и душевного равновесия</div>
+                                    <div class="service-time">⏱ 120 мин</div>
+                                </div>
+                                <div class="service-price">18 000 тг</div>
+                            </div>
+
+                            <button onclick="openWhatsApp()" class="card-btn btn-female">
+                                Записаться 🌸
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section reveal">
+            <div class="cta-card">
+                <h2>Позаботьтесь о своём теле сегодня ✨</h2>
+                <p>Свяжитесь с нами любым удобным способом для записи</p>
+                <div class="cta-buttons">
+                    <a href="https://www.instagram.com/p/C6zFLqhiCyT/?igsh=OG12M2V4bnBlamk=" target="_blank" class="cta-btn cta-btn-ig">
+                        📸 Instagram
+                    </a>
+                    <button onclick="openWhatsApp()" class="cta-btn cta-btn-wa">
+                        💬 WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Профессиональный массаж. Все права защищены.</p>
+            <p>Запись по WhatsApp: 8 771 168 09 78</p>
+        </footer>
+    </div>
+
+    <!-- WhatsApp Modal -->
+    <div id="whatsappModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-icon">💬</div>
+            <div class="modal-title">Запись через WhatsApp</div>
+            <div class="modal-subtitle">Нажмите, чтобы написать, скопировать или позвонить</div>
+
+            <div class="phone-box">
+                <div class="phone-label">Номер телефона</div>
+                <div class="phone-number">8 771 168 09 78</div>
+            </div>
+
+            <div class="modal-actions">
+                <a href="https://wa.me/77711680978?text=Здравствуйте!%20Хочу%20записаться%20на%20массаж." target="_blank" class="modal-action-btn modal-action-primary">
+                    💬 Написать в WhatsApp
+                </a>
+                <button onclick="copyPhone()" class="modal-action-btn modal-action-secondary">
+                    📋 Скопировать номер
+                </button>
+                <a href="tel:87711680978" class="modal-action-btn modal-action-secondary">
+                    📞 Позвонить
+                </a>
+            </div>
+
+            <button onclick="closeModalDirect()" class="modal-close">✕ Закрыть</button>
         </div>
     </div>
-</header>
 
-<!-- Hero -->
-<section class="hero">
-    <h2>✨ Авторский массаж</h2>
-    <p>с терапевтическим эффектом</p>
-    <button class="primary-btn" onclick="openModal('консультацию')">Записаться на приём</button>
-</section>
+    <!-- Toast -->
+    <div id="toast" class="toast">✅ Номер скопирован!</div>
 
-<!-- Tabs -->
-<div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('massage')">💆‍♀️ Массаж</button>
-    <button class="tab-btn" onclick="switchTab('cosmetology')">✨ Косметология</button>
-</div>
+    <script>
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-<!-- Massage Tab -->
-<div id="massage-tab" class="tab-content active">
-    <!-- Massage Services -->
-    <section class="section">
-        <h3 class="section-title">🌿 Массажные услуги</h3>
-        <div class="cards-grid">
-            
-            <div class="service-card">
-                <div class="service-icon">🌸</div>
-                <h4 class="service-name">Здоровый таз</h4>
-                <div class="service-price-row">
-                    <span class="service-price">10 000 ₸</span>
-                    <span class="service-duration">| 45 мин</span>
-                </div>
-                <p class="service-description">Глубокая работа с тазовой областью. Улучшение кровотока, баланс тела, женское здоровье.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Здоровый таз')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">💆‍♀️</div>
-                <h4 class="service-name">Скульптурный массаж лица</h4>
-                <div class="service-price-row">
-                    <span class="service-price">8 000 ₸</span>
-                    <span class="service-duration">| 60 мин</span>
-                </div>
-                <p class="service-description">Лифтинг без инъекций. Чёткий овал, свежий цвет лица, снятие напряжения.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Скульптурный массаж лица')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🦶</div>
-                <h4 class="service-name">Лёгкие ножки</h4>
-                <div class="service-price-row">
-                    <span class="service-price">8 000 ₸</span>
-                    <span class="service-duration">| 60 мин</span>
-                </div>
-                <p class="service-description">Снятие отёков, улучшение лимфотока, ощущение лёгкости и расслабления.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Лёгкие ножки')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🧘</div>
-                <h4 class="service-name">Здоровая спина</h4>
-                <div class="service-price-row">
-                    <span class="service-price">7 000 ₸</span>
-                    <span class="service-duration">| 45 мин</span>
-                </div>
-                <p class="service-description">Мягкое снятие зажимов, улучшение подвижности и выравнивание осанки.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Здоровая спина')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🌿</div>
-                <h4 class="service-name">Висцеральный массаж живота</h4>
-                <div class="service-price-row">
-                    <span class="service-price">6 000 ₸</span>
-                    <span class="service-duration">| 45 мин</span>
-                </div>
-                <p class="service-description">Внутреннее равновесие. Мягкая проработка органов, лёгкость в животе и теле.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Висцеральный массаж живота')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🔹</div>
-                <h4 class="service-name">Релакс массаж</h4>
-                <div class="service-price-row">
-                    <span class="service-price">15 000 ₸</span>
-                    <span class="service-duration">| 120 мин</span>
-                </div>
-                <p class="service-description">Глубокое расслабление всего тела, снятие стресса и мышечного напряжения. Идеален для восстановления после тяжёлого дня и улучшения общего самочувствия.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Релакс массаж')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🔹</div>
-                <h4 class="service-name">Массаж стоп</h4>
-                <div class="service-price-row">
-                    <span class="service-price">4 000 ₸</span>
-                    <span class="service-duration">| 30 мин</span>
-                </div>
-                <p class="service-description">Точечное воздействие на рефлекторные зоны стоп для улучшения кровообращения, снятия усталости и стимуляции внутренних органов. Помогает восстановить энергию и баланс.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Массаж стоп')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🔹</div>
-                <h4 class="service-name">Общий массаж</h4>
-                <div class="service-price-row">
-                    <span class="service-price">8 000 ₸</span>
-                    <span class="service-duration">| 60 мин</span>
-                </div>
-                <p class="service-description">Классический массаж всего тела для улучшения тонуса мышц, снятия напряжения и улучшения циркуляции крови. Подходит для профилактики и общего оздоровления.</p>
-                <button class="book-btn book-btn-pink" onclick="openModal('Общий массаж')">Записаться</button>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Massage Combos -->
-    <section class="combo-section">
-        <div class="section">
-            <h3 class="section-title">🎁 Выгодные комбо-предложения</h3>
-            <p class="section-subtitle">Экономьте на комплексном уходе</p>
-            <div class="cards-grid">
-
-                <div class="combo-card">
-                    <div class="combo-badge">ВЫГОДА</div>
-                    <div class="service-icon">💆‍♀️</div>
-                    <h4 class="service-name">Комбо «Спина + Лицо»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">12 000 ₸</span>
-                        <span class="old-price">15 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Здоровая спина (45 мин)</li>
-                        <li>Скульптурный массаж лица (60 мин)</li>
-                    </ul>
-                    <p class="combo-effect">→ Снимаем зажимы, выравниваем осанку и освежаем черты лица.</p>
-                    <button class="combo-book-btn" onclick="openModal('Комбо «Спина + Лицо»')">Записаться</button>
-                </div>
-
-                <div class="combo-card">
-                    <div class="combo-badge">ВЫГОДА</div>
-                    <div class="service-icon">🌿</div>
-                    <h4 class="service-name">Комбо «Тело в балансе»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">18 000 ₸</span>
-                        <span class="old-price">23 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Здоровый таз (45 мин)</li>
-                        <li>Здоровая спина (45 мин)</li>
-                        <li>Висцеральный массаж живота (45 мин)</li>
-                    </ul>
-                    <p class="combo-effect">→ Восстановление тела изнутри: таз, спина, внутренние органы.</p>
-                    <button class="combo-book-btn" onclick="openModal('Комбо «Тело в балансе»')">Записаться</button>
-                </div>
-
-                <div class="combo-card">
-                    <div class="combo-badge">ВЫГОДА</div>
-                    <div class="service-icon">✨</div>
-                    <h4 class="service-name">Комбо «Лёгкость и тонус»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">14 000 ₸</span>
-                        <span class="old-price">16 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Лёгкие ножки (60 мин)</li>
-                        <li>Скульптурный массаж лица (60 мин)</li>
-                    </ul>
-                    <p class="combo-effect">→ Лёгкость в теле и упругость кожи без уколов и боли.</p>
-                    <button class="combo-book-btn" onclick="openModal('Комбо «Лёгкость и тонус»')">Записаться</button>
-                </div>
-
-                <div class="combo-card">
-                    <div class="combo-badge">ВЫГОДА</div>
-                    <div class="service-icon">🌸</div>
-                    <h4 class="service-name">Комбо «Женская гармония»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">18 000 ₸</span>
-                        <span class="old-price">24 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Здоровый таз (45 мин)</li>
-                        <li>Висцеральный массаж живота (45 мин)</li>
-                        <li>Скульптурный массаж лица (60 мин)</li>
-                    </ul>
-                    <p class="combo-effect">→ Мягкий, глубоко восстанавливающий комплекс для женского здоровья и сияния.</p>
-                    <button class="combo-book-btn" onclick="openModal('Комбо «Женская гармония»')">Записаться</button>
-                </div>
-
-                <div class="combo-card">
-                    <div class="combo-badge">ВЫГОДА</div>
-                    <div class="service-icon">🌿</div>
-                    <h4 class="service-name">Комбо «Свобода движения»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">16 000 ₸</span>
-                        <span class="old-price">18 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Здоровый таз (45 мин)</li>
-                        <li>Лёгкие ножки (60 мин)</li>
-                    </ul>
-                    <p class="combo-effect">→ Улучшение кровообращения и лимфотока. Снятие напряжения в тазу и ногах. Лёгкость, выравнивание походки, ощущение устойчивости и женской силы. Идеально при сидячей работе, отёках, боли в ногах или тазу.</p>
-                    <button class="combo-book-btn" onclick="openModal('Комбо «Свобода движения»')">Записаться</button>
-                </div>
-
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- Cosmetology Tab -->
-<div id="cosmetology-tab" class="tab-content">
-    <!-- Cosmetology Services -->
-    <section class="section">
-        <h3 class="section-title">✨ Косметологические процедуры</h3>
-        <div class="cards-grid">
-
-            <div class="service-card">
-                <div class="service-icon">✨</div>
-                <h4 class="service-name">Комбинированная чистка лица + пилинг + маска</h4>
-                <div class="service-price-row">
-                    <span class="service-price">10 000 ₸</span>
-                </div>
-                <p class="service-description">Глубокое очищение кожи с сочетанием аппаратных и ручных методов. Эффективно удаляет загрязнения, предотвращает воспаления, улучшает текстуру кожи. Включает пилинг для обновления кожи и маску для интенсивного увлажнения и питания.</p>
-                <button class="book-btn book-btn-purple" onclick="openModal('Комбинированная чистка лица + пилинг + маска')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">💉</div>
-                <h4 class="service-name">Фракционная мезотерапия</h4>
-                <div class="service-price-row">
-                    <span class="service-price">5 000 ₸</span>
-                </div>
-                <p class="service-description">Точечное введение витаминов и микроэлементов для глубокого увлажнения и восстановления кожи.</p>
-                <button class="book-btn book-btn-purple" onclick="openModal('Фракционная мезотерапия')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🎀</div>
-                <h4 class="service-name">Фарфоровая куколка</h4>
-                <div class="service-price-row">
-                    <span class="service-price">5 000 ₸</span>
-                </div>
-                <p class="service-description">Процедура для выравнивания тона и мягкого отбеливания кожи, придаёт ей гладкость и сияние.</p>
-                <button class="book-btn book-btn-purple" onclick="openModal('Фарфоровая куколка')">Записаться</button>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">💎</div>
-                <h4 class="service-name">Алмазная чистка</h4>
-                <div class="service-price-row">
-                    <span class="service-price">7 000 ₸</span>
-                </div>
-                <p class="service-description">Механическое отшелушивание с помощью алмазной насадки, удаление мёртвых клеток и стимулирование обновления кожи.</p>
-                <button class="book-btn book-btn-purple" onclick="openModal('Алмазная чистка')">Записаться</button>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- 12-Step Cleaning -->
-    <section class="section">
-        <div class="cleaning-12">
-            <div class="cleaning-12-header">
-                <h3>🌟 12-этапная чистка лица</h3>
-                <p>Комплексный уход для глубокой очистки и восстановления кожи.</p>
-                <div class="cleaning-12-price">15 000 ₸</div>
-            </div>
-            <div class="cleaning-12-steps">
-                <h4>Этапы процедуры:</h4>
-                <div class="steps-grid">
-                    <div class="step-item"><span class="step-number">1</span><span class="step-text">Очищение кожи</span></div>
-                    <div class="step-item"><span class="step-number">2</span><span class="step-text">Тонизация</span></div>
-                    <div class="step-item"><span class="step-number">3</span><span class="step-text">Пилинг петрушки — мягкое обновление и осветление</span></div>
-                    <div class="step-item"><span class="step-number">4</span><span class="step-text">Распаривание — раскрытие пор</span></div>
-                    <div class="step-item"><span class="step-number">5</span><span class="step-text">Механическая чистка — удаление загрязнений</span></div>
-                    <div class="step-item"><span class="step-number">6</span><span class="step-text">Ручная чистка — тщательная обработка проблемных зон</span></div>
-                    <div class="step-item"><span class="step-number">7</span><span class="step-text">Ультразвуковая чистка — дополнительное очищение и стимуляция</span></div>
-                    <div class="step-item"><span class="step-number">8</span><span class="step-text">Фарфоровая куколка — выравнивание тона и отбеливание</span></div>
-                    <div class="step-item"><span class="step-number">9</span><span class="step-text">Пилинг по типу кожи — индивидуальный уход</span></div>
-                    <div class="step-item"><span class="step-number">10</span><span class="step-text">Криотерапия — тонизирование и сужение пор</span></div>
-                    <div class="step-item"><span class="step-number">11</span><span class="step-text">Маска — питание и увлажнение</span></div>
-                    <div class="step-item"><span class="step-number">12</span><span class="step-text">SPF — защита кожи после процедуры</span></div>
-                </div>
-            </div>
-            <button class="cleaning-12-btn" onclick="openModal('12-этапная чистка лица')">Записаться на 12-этапную чистку</button>
-        </div>
-    </section>
-
-    <!-- Cosmetology Combos -->
-    <section class="combo-section purple">
-        <div class="section">
-            <h3 class="section-title">🎁 Комбо-предложения с косметологией</h3>
-            <p class="section-subtitle">Максимальный эффект по выгодной цене</p>
-            <div class="cards-grid">
-
-                <div class="combo-card purple">
-                    <div class="combo-badge purple">ВЫГОДА</div>
-                    <div class="service-icon">💆‍♀️</div>
-                    <h4 class="service-name">Комбо «Очищение и расслабление»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">16 000 ₸</span>
-                        <span class="old-price">18 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Общий массаж тела (60 мин)</li>
-                        <li>Комбинированная чистка лица (глубокое очищение + уход)</li>
-                    </ul>
-                    <p class="combo-effect">→ Полное расслабление тела и чистая, сияющая кожа.</p>
-                    <button class="combo-book-btn purple" onclick="openModal('Комбо «Очищение и расслабление»')">Записаться</button>
-                </div>
-
-                <div class="combo-card purple">
-                    <div class="combo-badge purple">ВЫГОДА</div>
-                    <div class="service-icon">✨</div>
-                    <h4 class="service-name">Комбо «Сияющее лицо»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">11 000 ₸</span>
-                        <span class="old-price">13 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Скульптурный массаж лица (60 мин)</li>
-                        <li>Фарфоровая куколка (осветление и гладкость)</li>
-                    </ul>
-                    <p class="combo-effect">→ Чёткий овал, свежесть и фарфоровая гладкость кожи.</p>
-                    <button class="combo-book-btn purple" onclick="openModal('Комбо «Сияющее лицо»')">Записаться</button>
-                </div>
-
-                <div class="combo-card purple">
-                    <div class="combo-badge purple">ВЫГОДА</div>
-                    <div class="service-icon">🌿</div>
-                    <h4 class="service-name">Комбо «Гармония тела и кожи»</h4>
-                    <div class="combo-prices">
-                        <span class="service-price">26 000 ₸</span>
-                        <span class="old-price">32 000 ₸</span>
-                    </div>
-                    <ul class="combo-items">
-                        <li>Здоровый таз (45 мин)</li>
-                        <li>Здоровая спина (45 мин)</li>
-                        <li>12-этапная чистка лица (глубокий многоуровневый уход)</li>
-                    </ul>
-                    <p class="combo-effect">→ Внутренний баланс + чистота и обновление кожи.</p>
-                    <button class="combo-book-btn purple" onclick="openModal('Комбо «Гармония тела и кожи»')">Записаться</button>
-                </div>
-
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- Contact Section -->
-<section class="contact-section">
-    <h3>📞 Запишитесь прямо сейчас</h3>
-    <p>Свяжитесь со мной удобным способом для записи на массаж или консультации</p>
-    <div class="contact-buttons">
-        <button class="contact-btn whatsapp" onclick="openModal('')">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            WhatsApp: +7 771 168 09 78
-        </button>
-        <a href="https://www.instagram.com/p/C6zFLqhiCyT/?igsh=OG12M2V4bnBlamk=" target="_blank" class="contact-btn instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            Instagram
-        </a>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-    <p>© 2026 Авторский массаж с терапевтическим эффектом</p>
-    <p>Записывайтесь и почувствуйте разницу ✨</p>
-</footer>
-
-<!-- Floating WhatsApp Button -->
-<button class="floating-whatsapp" onclick="openModal('')">
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</button>
-
-<!-- Modal -->
-<div id="modal" class="modal-overlay" onclick="closeModal(event)">
-    <div class="modal" onclick="event.stopPropagation()">
-        <div class="modal-icon">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </div>
-        <h3>Напишите в WhatsApp</h3>
-        <p id="modal-service" class="modal-service"></p>
-        <div class="phone-box">
-            <p>Номер телефона:</p>
-            <div class="phone-number">+7 771 168 09 78</div>
-        </div>
-        <p class="modal-hint">📱 Сохраните номер и напишите в WhatsApp для записи</p>
-        <div class="modal-buttons">
-            <button class="copy-btn" onclick="copyNumber()">📋 Скопировать номер</button>
-            <button class="close-btn" onclick="closeModalBtn()">Закрыть</button>
-        </div>
-    </div>
-</div>
-
-<script>
-    const phoneNumber = '87711680978';
-
-    function switchTab(tab) {
-        // Update buttons
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
-
-        // Update content
-        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-        document.getElementById(tab + '-tab').classList.add('active');
-    }
-
-    function openModal(serviceName) {
-        const modal = document.getElementById('modal');
-        const serviceEl = document.getElementById('modal-service');
-        
-        if (serviceName) {
-            serviceEl.innerHTML = 'Услуга: <span>' + serviceName + '</span>';
-            serviceEl.style.display = 'block';
-        } else {
-            serviceEl.style.display = 'none';
+        // Modal
+        function openWhatsApp() {
+            document.getElementById('whatsappModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
-        
-        modal.classList.add('active');
-    }
-
-    function closeModal(event) {
-        if (event.target === document.getElementById('modal')) {
-            document.getElementById('modal').classList.remove('active');
+        function closeModal(e) {
+            if (e.target === document.getElementById('whatsappModal')) {
+                closeModalDirect();
+            }
         }
-    }
-
-    function closeModalBtn() {
-        document.getElementById('modal').classList.remove('active');
-    }
-
-    function copyNumber() {
-        navigator.clipboard.writeText(phoneNumber).then(() => {
-            alert('Номер скопирован!');
+        function closeModalDirect() {
+            document.getElementById('whatsappModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModalDirect();
         });
-    }
-</script>
 
+        // Copy
+        function copyPhone() {
+            const phone = '87711680978';
+            navigator.clipboard.writeText(phone).then(showToast).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = phone;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast();
+            });
+        }
+        function showToast() {
+            const t = document.getElementById('toast');
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2000);
+        }
+    </script>
 </body>
-  </html>
+                                        </html>
